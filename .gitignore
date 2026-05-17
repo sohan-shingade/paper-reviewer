@@ -1,0 +1,4 @@
+.DS_Store
+*.pdf
+papers/*/versions/*.pdf
+.claude/settings.local.json

@@ -1,0 +1,8 @@
+slug: example
+title: "Example: A Skeleton Paper Project"
+current_version: ""
+versions: []
+created: 2026-05-12T00:00:00Z
+notes: |
+  This is a skeleton example showing the paper-project structure.
+  Use ./scripts/new-paper.sh <slug> [title] to create your own.

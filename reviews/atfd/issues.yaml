@@ -1,0 +1,1438 @@
+paper:
+  slug: atfd
+  title: "ATFD: Agent Trajectory Failure Detection"
+  current_version: v4
+
+summary:
+  total: 41
+  open: 7
+  partial: 19
+  addressed: 14
+  deferred: 0
+  wont_fix: 0
+  disputed: 1
+
+trajectory:
+  - version: v1
+    opened: 23
+    closed: 0
+  - version: v2
+    opened: 8
+    closed: 9
+  - version: v3
+    opened: 4
+    closed: 2
+  - version: v4
+    opened: 6
+    closed: 5
+
+issues:
+  - id: ISS-001
+    summary: "Multi-judge ground truth protocol described but not executed; evaluation labels incomplete"
+    detailed_text: |
+      The paper describes a multi-judge consensus protocol in §7 but has not yet
+      executed it. Category-level labels exist only for 50 synthetic trajectories.
+      The QDR metric is described as "in progress," and Table 12 contains cells
+      marked "not yet labeled." The paper therefore presents planned methodology
+      as delivered methodology, leaving core evaluation claims unsupported.
+    line_refs:
+      - section: "7"
+        line: null
+      - section: "9"
+        line: null
+      - section: "Table 12"
+        line: null
+    severity: fatal
+    category: methods
+    raised_by:
+      - reviewer-methods
+      - reviewer-domain
+      - reviewer-generalist
+    raised_in_version: v1
+    status: partial
+    history:
+      - version: v1
+        status: open
+        note: "Raised by all three reviewers (R1-methods, R2-domain, R3-generalist): multi-judge consensus protocol in §7 is unexecuted; QDR metric in progress; Table 12 has unlabeled cells. Paper conflates planned protocol with delivered results."
+      - version: v2
+        status: partial
+        note: "R1, R2, and R3 all verdict partial. Consensus was executed on synthetic subset only; κ=0.320, which is below the paper's own stated target of 0.70. Real-domain labels remain incomplete."
+        verified_by: []
+      - version: v3
+        status: partial
+        note: "R1 verdict partial (PABAK added but protocol unchanged, real-domain still absent). R2 verdict partial. R3 verdict partial. All three reviewers agree: partial. PABAK=0.920 reported but does not rescue the underlying protocol design (see ISS-027)."
+        verified_by: []
+      - version: v4
+        status: partial
+        note: "No verdict change from any reviewer. Status remains partial. No new verdicts received in v4."
+        verified_by: []
+
+  - id: ISS-002
+    summary: "Synthetic dataset circularity — author designed taxonomy, created trajectories, wrote judge prompts, and evaluated own labels"
+    detailed_text: |
+      The author designed the 24-subcategory taxonomy, hand-crafted the 150 synthetic
+      trajectories used for evaluation, wrote the judge prompts, and then evaluated
+      recovery of their own labels. No independent annotation was performed and no
+      inter-annotator agreement statistics are reported. By contrast, MAST reports
+      κ=0.88 on 1,600+ traces. The CA metric of 0.489, the headline classification
+      result, is measured only on these 50 self-constructed trajectories. This
+      circularity means the core evaluation cannot distinguish genuine detection
+      capability from label recovery of a self-consistent system.
+    line_refs:
+      - section: "3"
+        line: null
+      - section: "6"
+        line: null
+      - section: "7"
+        line: null
+      - section: "9.3"
+        line: null
+      - section: "Appendix C"
+        line: null
+    severity: fatal
+    category: methods
+    raised_by:
+      - reviewer-methods
+      - reviewer-domain
+      - reviewer-generalist
+    raised_in_version: v1
+    status: partial
+    history:
+      - version: v1
+        status: open
+        note: "Raised as fatal by R1-methods and R2-domain, serious by R3-generalist: author created taxonomy, synthetic trajectories, and judge prompts, then evaluated own label recovery with no independent annotation or IAA. CA=0.489 is measured only on 50 self-constructed trajectories."
+      - version: v2
+        status: partial
+        note: "R1, R2, and R3 all verdict partial. Circularity disclosed but not resolved; CA metric still evaluated on self-constructed data with no independent annotation introduced."
+        verified_by: []
+      - version: v3
+        status: partial
+        note: "R1 verdict partial (circularity more prominently disclosed but structurally unchanged). R2 verdict partial. R3 verdict partial. All three reviewers agree: partial. The structural circularity — author-created taxonomy evaluated against author-created labels — remains unresolved."
+        verified_by: []
+      - version: v4
+        status: partial
+        note: "No verdict change from any reviewer. Status remains partial. No new verdicts received in v4."
+        verified_by: []
+
+  - id: ISS-003
+    summary: "Trajectory Guard (arXiv:2601.00516) not cited despite directly competitive results"
+    detailed_text: |
+      Trajectory Guard (arXiv:2601.00516, January 2026) achieves F1 of 0.88–0.94 on
+      agent trajectory anomaly detection and is a directly competitive detection system.
+      It is not cited anywhere in the paper. The related work section (§2.4) positions
+      ATFD's approach without acknowledging this directly competing work, which
+      undermines the novelty positioning.
+    line_refs:
+      - section: "2.4"
+        line: null
+    severity: serious
+    category: novelty
+    raised_by:
+      - reviewer-domain
+    raised_in_version: v1
+    status: partial
+    history:
+      - version: v1
+        status: open
+        note: "Raised by R2-domain (serious): Trajectory Guard (arXiv:2601.00516) achieves F1 0.88–0.94 on directly competitive task and is absent from the paper."
+      - version: v2
+        status: addressed
+        note: "R1-methods verdict addressed: Trajectory Guard cited and differentiated correctly. R2-domain verdict partial (engagement shallow, no comparison to F1 0.88–0.94). Editor resolved in favor of R1: citation is present and differentiation is stated; quantitative comparison not required for citation adequacy."
+        verified_by:
+          - reviewer-methods
+      - version: v3
+        status: partial
+        note: "R1 verdict addressed (unchanged from v2). R2 verdict partial (non-comparability acknowledged but engagement still insufficient). Worst-case consolidation: partial. Status reverts from addressed to partial based on R2's continuing concern in v3."
+        verified_by: []
+      - version: v4
+        status: partial
+        note: "No verdict change from any reviewer. Status remains partial. No new verdicts received in v4."
+        verified_by: []
+
+  - id: ISS-004
+    summary: "AgentProp-Bench (arXiv:2604.16706) not cited despite direct relevance to monitoring tool comparison"
+    detailed_text: |
+      AgentProp-Bench (arXiv:2604.16706, April 2026) is a judge reliability benchmark
+      directly relevant to ATFD's comparison of monitoring tool types. It is not cited.
+      Its omission weakens the paper's claim to comprehensive coverage of the monitoring
+      evaluation literature.
+    line_refs:
+      - section: "2"
+        line: null
+    severity: serious
+    category: novelty
+    raised_by:
+      - reviewer-domain
+    raised_in_version: v1
+    status: partial
+    history:
+      - version: v1
+        status: open
+        note: "Raised by R2-domain (serious): AgentProp-Bench (arXiv:2604.16706) is directly relevant to the paper's monitoring tool comparison and is uncited."
+      - version: v2
+        status: addressed
+        note: "R1-methods verdict addressed: AgentProp-Bench cited and integrated. R2-domain verdict partial (no connection to AgentProp-Bench κ=0.432). Editor resolved in favor of R1: citation and integration are present; numeric benchmarking against AgentProp-Bench's κ not required for adequacy."
+        verified_by:
+          - reviewer-methods
+      - version: v3
+        status: partial
+        note: "R1 verdict addressed (unchanged from v2). R2 verdict partial (claim that ATFD is 'comparable' to AgentProp-Bench κ=0.432 is overstated). Worst-case consolidation: partial. Status reverts from addressed to partial based on R2's v3 concern about an active overstated comparison claim introduced in this version."
+        verified_by: []
+      - version: v4
+        status: partial
+        note: "No verdict change from any reviewer. Status remains partial. No new verdicts received in v4."
+        verified_by: []
+
+  - id: ISS-005
+    summary: "GPT-4.1 excluded from evaluation on implausible cost grounds; Claude Sonnet 4 serves dual role creating circularity"
+    detailed_text: |
+      GPT-4.1 is absent from the evaluation. The paper cites cost as the barrier,
+      but the estimated cost is approximately $20, which is not a credible barrier
+      for a research submission. More critically, Claude Sonnet 4 is both an evaluated
+      system and the planned ground truth judge (§7), creating a circularity in which
+      the judge model grades its own outputs. No funding disclosure or API cost
+      disclosure appears in the paper.
+    line_refs:
+      - section: "8"
+        line: null
+      - section: "Table 4"
+        line: null
+    severity: serious
+    category: methods
+    raised_by:
+      - reviewer-domain
+      - reviewer-generalist
+    raised_in_version: v1
+    status: partial
+    history:
+      - version: v1
+        status: open
+        note: "Raised by R2-domain (serious) and R3-generalist (serious): GPT-4.1 excluded with implausible cost justification (~$20); Claude Sonnet 4 is both evaluated system and planned ground truth judge, creating circular evaluation."
+      - version: v2
+        status: partial
+        note: "R1, R2, and R3 all verdict partial. GPT-5 added and dual role disclosed. However GPT-5 was evaluated only on synthetic domain via Codex CLI, leaving the core model-coverage concern unresolved for real domains."
+        verified_by: []
+      - version: v3
+        status: open
+        note: "R1 verdict partial (disclosure improved but GPT-5 token count INCREASED to 28,660, making the confound worse than in v2). R2 verdict not_addressed (token count worsened). R3 verdict partial. Worst-case consolidation: not_addressed — recorded as open. Token increase from 18,718 to 28,660 per trajectory represents a regression on this issue."
+        verified_by: []
+      - version: v4
+        status: partial
+        note: "R1 verdict not_addressed, R2 verdict partial (upgrade from prior position), R3 verdict partial. Editor defers to R2 domain expertise. Worst-case excluding editor deferral: partial. Consolidated: partial."
+        verified_by: []
+
+  - id: ISS-006
+    summary: "Platform evaluation tests only 4 rules against a 24-subcategory taxonomy, making the 'Configuration Effort Gap' finding a predetermined artifact"
+    detailed_text: |
+      The platform evaluation tests 4 rules against a taxonomy with 24 subcategories.
+      The result — that rules miss categories not covered by the 4 rules — is
+      predetermined by the experimental design, not an empirical discovery. No
+      expert-configured rule sets were used, and no test of comprehensive rule
+      coverage was attempted. The "Configuration Effort Gap" finding cannot be
+      interpreted as a genuine comparative insight given this design.
+    line_refs:
+      - section: "8"
+        line: null
+      - section: "11.2"
+        line: null
+    severity: serious
+    category: methods
+    raised_by:
+      - reviewer-methods
+      - reviewer-domain
+      - reviewer-generalist
+    raised_in_version: v1
+    status: partial
+    history:
+      - version: v1
+        status: open
+        note: "Raised as serious by R1-methods, moderate by R2-domain and R3-generalist: 4-rule platform tested against 24-subcategory taxonomy makes the coverage gap finding a design artifact rather than an empirical result."
+      - version: v2
+        status: partial
+        note: "R1, R2, and R3 all verdict partial. Authors acknowledged the design as 'partly predetermined' but did not redesign the experiment or add expert-configured rule sets."
+        verified_by: []
+      - version: v3
+        status: partial
+        note: "R1 verdict partial (unchanged). R2 verdict partial. R3 verdict partial. All three reviewers agree: partial. No structural change to the experiment design across three versions."
+        verified_by: []
+      - version: v4
+        status: partial
+        note: "No verdict change from any reviewer. Status remains partial. No new verdicts received in v4."
+        verified_by: []
+
+  - id: ISS-007
+    summary: "Sample sizes too small (n=20 for critical cells) for the conclusions drawn; statistical tests described but not run"
+    detailed_text: |
+      Several critical evaluation cells have n=20. The Wilson confidence interval for
+      a 40% detection rate at n=20 spans [14.7%, 72.6%] — a 58-point interval. Point
+      estimates are treated as established facts throughout the results discussion.
+      McNemar's test is described in the methods but never applied to the reported
+      comparisons. The paper's conclusions about system rankings and domain performance
+      differences are not statistically supported at these sample sizes.
+    line_refs:
+      - section: "9"
+        line: null
+      - section: "Table 6"
+        line: null
+      - section: "Table 7"
+        line: null
+    severity: serious
+    category: statistics
+    raised_by:
+      - reviewer-methods
+      - reviewer-domain
+      - reviewer-generalist
+    raised_in_version: v1
+    status: partial
+    history:
+      - version: v1
+        status: open
+        note: "Raised as serious by R1-methods, moderate by R2-domain and R3-generalist: n=20 for critical cells yields 58-point Wilson CIs; McNemar's test described but not executed; point estimates treated as established facts."
+      - version: v2
+        status: open
+        note: "R1 verdict partial (CIs shown, McNemar applied on synthetic; real-domain n=20 unchanged). R2 verdict partial. R3 verdict not_addressed. Worst-case consolidation: not_addressed — real-domain sample sizes remain at n=20 with no additional data collected."
+        verified_by: []
+      - version: v3
+        status: partial
+        note: "R1 verdict partial (Claude/GPT-5 scaled n=20→100; other cells remain small). R2 verdict partial (Claude scaled, other cells not). R3 verdict partial (DR collapsed on scaling; other cells remain). All three reviewers agree: partial. Some scaling occurred but the issue is not resolved across all cells."
+        verified_by: []
+      - version: v4
+        status: partial
+        note: "No verdict change from any reviewer. Status remains partial. No new verdicts received in v4."
+        verified_by: []
+
+  - id: ISS-008
+    summary: "Toolathlon trajectories truncated at 100 events confounds the 0% detection rate finding"
+    detailed_text: |
+      Toolathlon trajectories contain up to 16,000 events but are capped at 100 events
+      in the evaluation. The 0% detection rate on Toolathlon may reflect the truncation
+      cutting off failure signatures rather than genuine detection difficulty. The paper
+      does not report what fraction of failures in Toolathlon occur after event 100, nor
+      does it control for truncation when characterizing Toolathlon as a hard case.
+    line_refs:
+      - section: "6"
+        line: null
+      - section: "11.7"
+        line: null
+    severity: serious
+    category: methods
+    raised_by:
+      - reviewer-methods
+    raised_in_version: v1
+    status: addressed
+    history:
+      - version: v1
+        status: open
+        note: "Raised by R1-methods (serious): Toolathlon trajectories cap at 100 events vs. up to 16,000 in the dataset; 0% DR may reflect truncation not hardness; fraction of failures after event 100 unreported."
+      - version: v2
+        status: addressed
+        note: "R1-methods verdict addressed: 88.9% of failures occur within the 100-event cap; truncation confound resolved. R2-domain verdict partial ('minimal' claim debatable). Editor resolved in favor of R1 given methodological expertise; truncation analysis is substantive."
+        verified_by:
+          - reviewer-methods
+      - version: v3
+        status: addressed
+        note: "R1 verdict addressed (unchanged from v2). No new verdicts from R2 or R3. Status confirmed: addressed."
+        verified_by:
+          - reviewer-methods
+      - version: v4
+        status: addressed
+        note: "No new verdicts. Status confirmed: addressed."
+        verified_by:
+          - reviewer-methods
+
+  - id: ISS-009
+    summary: "Abstract claim of 'no existing benchmark' for heterogeneous monitoring tools is contradicted by AgentCompass"
+    detailed_text: |
+      The abstract states there is "no benchmark [that] evaluates the heterogeneous
+      monitoring tools." AgentCompass, cited in §2.4, claims to be "the first evaluation
+      framework for post-deployment monitoring." The paper attempts to differentiate from
+      AgentCompass but never corrects or qualifies the blanket claim in the abstract.
+      The overclaim misrepresents the prior work landscape.
+    line_refs:
+      - section: "Abstract"
+        line: null
+      - section: "1"
+        line: null
+    severity: serious
+    category: claims
+    raised_by:
+      - reviewer-generalist
+      - reviewer-domain
+    raised_in_version: v1
+    status: partial
+    history:
+      - version: v1
+        status: open
+        note: "Raised as serious by R3-generalist, implicit in R2-domain: abstract 'no benchmark' claim contradicted by AgentCompass (cited in §2.4); paper differentiates but never corrects the blanket claim."
+      - version: v2
+        status: open
+        note: "R1 verdict partial (body differentiates but abstract unchanged). R2 verdict not_addressed. R3 verdict not_addressed. Worst-case consolidation: not_addressed — abstract claim remains uncorrected."
+        verified_by: []
+      - version: v3
+        status: open
+        note: "R1 verdict partial (AgentCompass now hedged in abstract but 'no benchmark' still leads the sentence). R2 verdict not_addressed (abstract still leads with 'no benchmark'). R3 verdict partial (AgentCompass in abstract but framing still overclaimed). Editor verdict partial. Worst-case consolidation across reviewers: not_addressed — recorded as open. Abstract framing remains an overclaim per R2."
+        verified_by: []
+      - version: v4
+        status: partial
+        note: "R1 verdict partial, R2 verdict partial, R3 verdict partial. All three reviewers agree: partial. Reworded abstract reduces the overclaim but a new overclaim partially offsets the improvement. Consolidated: partial."
+        verified_by: []
+
+  - id: ISS-010
+    summary: "Taxonomy lacks inter-annotator agreement statistics; §3 validation is a coverage test, not discriminant validity"
+    detailed_text: |
+      MAST reports κ=0.88 on 14 categories across 1,600+ traces. ATFD reports no
+      inter-annotator agreement on its 24 subcategories. The validation in §3 tests
+      only whether every failure can be mapped to some subcategory (coverage), not
+      whether annotators independently agree on which subcategory a given failure
+      belongs to (discriminant validity). Without IAA statistics, the 24-subcategory
+      taxonomy is unvalidated as a reliable annotation scheme.
+    line_refs:
+      - section: "3"
+        line: null
+    severity: serious
+    category: methods
+    raised_by:
+      - reviewer-domain
+    raised_in_version: v1
+    status: open
+    history:
+      - version: v1
+        status: open
+        note: "Raised by R2-domain (serious): no IAA reported for 24-subcategory taxonomy; §3 validation is a coverage test only; MAST provides κ=0.88 comparator that ATFD does not match."
+      - version: v2
+        status: partial
+        note: "R1 verdict partial (LLM κ reported but no human IAA). R2 verdict partial. Consolidated: partial — LLM-based κ has been added but human inter-annotator agreement remains unreported."
+        verified_by: []
+      - version: v3
+        status: open
+        note: "R1 verdict partial (unchanged). R2 verdict not_addressed (no human IAA after 3 versions). Worst-case consolidation: not_addressed — recorded as open. R2 explicitly notes that after three revision cycles, human IAA has still never been reported."
+        verified_by: []
+      - version: v4
+        status: open
+        note: "R1 verdict partial, R2 verdict not_addressed, R3 verdict not_addressed. Worst-case consolidation: not_addressed — remains open. Human IAA still not reported after four versions."
+        verified_by: []
+
+  - id: ISS-011
+    summary: "Complementarity finding is overdetermined by the selection of maximally dissimilar system types"
+    detailed_text: |
+      The paper's finding that "no system dominates" across all domains is presented
+      as an empirical discovery, but selecting a regex heuristic, an LLM judge, and a
+      4-rule platform guarantees detection of different failure types by construction.
+      The complementarity result is largely a consequence of system selection rather
+      than an independently informative finding about the monitoring landscape.
+    line_refs:
+      - section: "9"
+        line: null
+      - section: "11.1"
+        line: null
+    severity: moderate
+    category: claims
+    raised_by:
+      - reviewer-generalist
+    raised_in_version: v1
+    status: partial
+    history:
+      - version: v1
+        status: open
+        note: "Raised by R3-generalist (moderate): 'no system dominates' finding is overdetermined by selecting maximally dissimilar systems; not a surprising or informative empirical result."
+      - version: v2
+        status: partial
+        note: "R1 verdict partial (acknowledged as 'partly expected'). R3 verdict partial. Consolidated: partial — authors acknowledged the design limitation but the finding remains framed as an empirical discovery without adequate qualification."
+        verified_by: []
+      - version: v3
+        status: partial
+        note: "R1 verdict partial (unchanged). R3 verdict partial. Consolidated: partial — no change from v2; design limitation remains unaddressed."
+        verified_by: []
+      - version: v4
+        status: partial
+        note: "No verdict change from any reviewer. Status remains partial. No new verdicts received in v4."
+        verified_by: []
+
+  - id: ISS-012
+    summary: "LangSmith vs Braintrust retail detection rate discrepancy (91.7% vs 0%) is an experimental control failure, not a discovery"
+    detailed_text: |
+      The paper reports a 91.7% vs 0% detection rate discrepancy between LangSmith and
+      Braintrust using "identical rules" on the retail domain, framing it as a discovery
+      about platform fragility. This discrepancy arises from different threshold settings
+      between platforms, not from a platform capability difference. The threshold values
+      are not reported. The framing obscures a methodology control failure as a finding.
+    line_refs:
+      - section: "11.4"
+        line: null
+    severity: moderate
+    category: methods
+    raised_by:
+      - reviewer-generalist
+      - reviewer-methods
+    raised_in_version: v1
+    status: partial
+    history:
+      - version: v1
+        status: open
+        note: "Raised by R3-generalist (moderate) and R1-methods (moderate): LangSmith 91.7% vs Braintrust 0% DR discrepancy results from different thresholds, not platform capability; threshold values unreported; framed as finding rather than control failure."
+      - version: v2
+        status: partial
+        note: "R1 verdict partial (better explanation provided but thresholds still unreported). R3 verdict partial. Consolidated: partial — framing improved but threshold values remain absent from the paper."
+        verified_by: []
+      - version: v3
+        status: partial
+        note: "R1 verdict partial (unchanged). R3 verdict partial. Consolidated: partial — no change from v2."
+        verified_by: []
+      - version: v4
+        status: partial
+        note: "No verdict change from any reviewer. Status remains partial. No new verdicts received in v4."
+        verified_by: []
+
+  - id: ISS-013
+    summary: "CA=0.489 in abstract is misleading — it is measured on 50 synthetic trajectories, not across the six evaluation domains"
+    detailed_text: |
+      The abstract presents CA=0.489 parenthetically after claiming "non-zero detection
+      across all six domains," implying the metric characterizes the six-domain evaluation.
+      In fact, CA=0.489 is measured only on the 50 synthetic trajectories in the
+      self-constructed benchmark. The placement creates a materially misleading impression
+      of the paper's empirical scope.
+    line_refs:
+      - section: "Abstract"
+        line: null
+    severity: moderate
+    category: claims
+    raised_by:
+      - reviewer-methods
+      - reviewer-generalist
+    raised_in_version: v1
+    status: addressed
+    history:
+      - version: v1
+        status: open
+        note: "Raised by R1-methods and R3-generalist: CA=0.489 in abstract is measured only on 50 synthetic trajectories, not across the six evaluation domains; placement after the six-domain claim is misleading."
+      - version: v2
+        status: partial
+        note: "R1 verdict partial (abstract updated but §9.3 still reports CA=0.489 inconsistently with Table 8's CA=0.545). R3 verdict partial. Consolidated: partial — abstract partially corrected but internal inconsistency introduced (see also ISS-024)."
+        verified_by: []
+      - version: v3
+        status: addressed
+        note: "R1 verdict addressed (abstract now reports CA=0.545 correctly). R3 verdict addressed. Editor verdict addressed. Consolidated: addressed."
+        verified_by:
+          - reviewer-methods
+          - reviewer-generalist
+      - version: v4
+        status: addressed
+        note: "No new verdicts. Status confirmed: addressed."
+        verified_by:
+          - reviewer-methods
+          - reviewer-generalist
+
+  - id: ISS-014
+    summary: "Paper body is approximately 20 pages, violating the NeurIPS 8-page limit"
+    detailed_text: |
+      The paper body is approximately 20 pages. The NeurIPS page limit for the main body
+      is 8 pages. Section 10, which describes planned ablations, would not exist in a
+      properly formatted NeurIPS submission. The paper as submitted is not in submittable
+      form for the stated venue.
+    line_refs:
+      - section: "entire paper"
+        line: null
+    severity: moderate
+    category: writing
+    raised_by:
+      - reviewer-generalist
+    raised_in_version: v1
+    status: partial
+    history:
+      - version: v1
+        status: open
+        note: "Raised by R3-generalist (minor/moderate): paper is ~20 pages against an 8-page NeurIPS body limit; Section 10 (planned ablations) would not exist in a formatted submission."
+      - version: v2
+        status: open
+        note: "R1 verdict not_addressed (22 pages vs 8-page limit). R3 verdict partial. Worst-case consolidation: not_addressed — paper has grown to 22 pages; page limit violation has worsened."
+        verified_by: []
+      - version: v3
+        status: open
+        note: "R1 verdict not_addressed (20 pages vs 8-page limit). R2 verdict not_addressed. R3 verdict not_addressed. All three reviewers agree: not_addressed — paper remains far over the venue page limit."
+        verified_by: []
+      - version: v4
+        status: partial
+        note: "R1 verdict not_addressed, R2 verdict not_addressed, R3 verdict partial. §10 eliminated but paper still over the page limit. Worst-case: not_addressed; however editor resolves as partial given §10 removal constitutes meaningful progress. Consolidated: partial."
+        verified_by: []
+
+  - id: ISS-015
+    summary: "FPR reported as N/A rather than 0% for systems with 0% detection rate, creating inconsistent denominators in Table 6"
+    detailed_text: |
+      Table 6 shows FPR as "N/A" for systems that achieve 0% detection rate, rather
+      than reporting 0%. This creates non-uniform denominators across systems in the
+      same table. The inconsistency makes cross-system comparison ambiguous and suggests
+      FPR may be calculated differently depending on DR outcome.
+    line_refs:
+      - section: "Table 6"
+        line: null
+    severity: moderate
+    category: clarity
+    raised_by:
+      - reviewer-methods
+    raised_in_version: v1
+    status: addressed
+    history:
+      - version: v1
+        status: open
+        note: "Raised by R1-methods: FPR listed as N/A instead of 0% for 0% DR systems in Table 6; non-uniform denominators obscure cross-system comparison."
+      - version: v2
+        status: addressed
+        note: "R1-methods verdict addressed: FPR now correctly reported. Editor confirmed."
+        verified_by:
+          - reviewer-methods
+      - version: v3
+        status: addressed
+        note: "R1 verdict addressed (unchanged from v2). No new verdicts. Status confirmed: addressed."
+        verified_by:
+          - reviewer-methods
+      - version: v4
+        status: addressed
+        note: "No new verdicts. Status confirmed: addressed."
+        verified_by:
+          - reviewer-methods
+
+  - id: ISS-016
+    summary: "Llama 3.3 70B evaluated on only 1 domain with n=50 but appears in the primary results matrix with 5 missing cells"
+    detailed_text: |
+      Llama 3.3 70B is included in the primary results matrix (Table 7) but is evaluated
+      only on the synthetic domain (n=50), with five cells marked N/A. Including a
+      model with near-complete coverage gaps in the primary results matrix implies a
+      comparability with fully evaluated models that does not exist.
+    line_refs:
+      - section: "8"
+        line: null
+      - section: "Table 7"
+        line: null
+    severity: moderate
+    category: methods
+    raised_by:
+      - reviewer-methods
+    raised_in_version: v1
+    status: partial
+    history:
+      - version: v1
+        status: open
+        note: "Raised by R1-methods: Llama 3.3 70B evaluated on only synthetic domain (n=50); 5 N/A cells in Table 7; should not appear in primary results matrix alongside fully evaluated models."
+      - version: v2
+        status: partial
+        note: "R1 verdict partial (removed from Table 6 but still present in the heatmap). No verdict from R2 or R3. Consolidated from R1 only: partial — model partially removed from results presentation but heatmap still includes it inconsistently."
+        verified_by: []
+      - version: v3
+        status: partial
+        note: "R1 verdict partial (unchanged). No verdict from R2 or R3. Consolidated from R1 only: partial — no change from v2."
+        verified_by: []
+      - version: v4
+        status: partial
+        note: "No verdict change from any reviewer. Status remains partial. No new verdicts received in v4."
+        verified_by: []
+
+  - id: ISS-017
+    summary: "Claude Sonnet 4 conflict of interest undisclosed — model is both evaluated system and planned ground truth judge"
+    detailed_text: |
+      Claude Sonnet 4 is both one of the evaluated detection systems and the planned
+      ground truth judge in the multi-judge protocol (§7). This dual role is not
+      disclosed as a conflict of interest. No funding disclosure or API access
+      disclosure appears in the paper. For a single-author submission, the absence
+      of any funding or conflict disclosure is notable.
+    line_refs:
+      - section: "7"
+        line: null
+      - section: "8"
+        line: null
+    severity: moderate
+    category: ethics
+    raised_by:
+      - reviewer-domain
+      - reviewer-generalist
+    raised_in_version: v1
+    status: addressed
+    history:
+      - version: v1
+        status: open
+        note: "Raised by R2-domain (serious) and R3-generalist: Claude Sonnet 4 is both an evaluated system and the planned ground truth judge; no conflict of interest or funding disclosure present."
+      - version: v2
+        status: addressed
+        note: "R1, R2, and R3 all verdict addressed unanimously. Disclosure added and deemed adequate."
+        verified_by:
+          - reviewer-methods
+          - reviewer-domain
+          - reviewer-generalist
+      - version: v3
+        status: addressed
+        note: "No new verdicts from any reviewer. Status confirmed: addressed."
+        verified_by:
+          - reviewer-methods
+          - reviewer-domain
+          - reviewer-generalist
+      - version: v4
+        status: addressed
+        note: "No new verdicts. Status confirmed: addressed."
+        verified_by:
+          - reviewer-methods
+          - reviewer-domain
+          - reviewer-generalist
+
+  - id: ISS-018
+    summary: "Dataset name truncated in manuscript"
+    detailed_text: |
+      The dataset name "nebius/SWE-rebench-openhands-trajectori" appears to be truncated
+      in the manuscript, cutting off what should be a full dataset identifier. This
+      prevents readers from locating or reproducing the dataset.
+    line_refs:
+      - section: "6"
+        line: null
+    severity: minor
+    category: writing
+    raised_by:
+      - reviewer-methods
+    raised_in_version: v1
+    status: addressed
+    history:
+      - version: v1
+        status: open
+        note: "Raised by R1-methods: dataset name 'nebius/SWE-rebench-openhands-trajectori' appears truncated on p.8 (§6)."
+      - version: v2
+        status: addressed
+        note: "R1-methods verdict addressed: dataset name appears correct in v2. Editor confirmed."
+        verified_by:
+          - reviewer-methods
+      - version: v3
+        status: addressed
+        note: "No new verdicts. Status confirmed: addressed."
+        verified_by:
+          - reviewer-methods
+      - version: v4
+        status: addressed
+        note: "No new verdicts. Status confirmed: addressed."
+        verified_by:
+          - reviewer-methods
+
+  - id: ISS-019
+    summary: "Telecom domain present in corpus (Table 2, n=456) but absent from the six-domain evaluation matrix"
+    detailed_text: |
+      Table 2 reports 456 telecom trajectories in the corpus, but the telecom domain
+      does not appear in the six-domain evaluation matrix. The omission is not explained
+      or made explicit anywhere in the paper, leaving readers uncertain whether the
+      telecom data was excluded, merged, or simply overlooked.
+    line_refs:
+      - section: "6"
+        line: null
+      - section: "Table 2"
+        line: null
+    severity: minor
+    category: clarity
+    raised_by:
+      - reviewer-methods
+    raised_in_version: v1
+    status: addressed
+    history:
+      - version: v1
+        status: open
+        note: "Raised by R1-methods: 456 telecom trajectories in Table 2 absent from six-domain evaluation; omission unexplained."
+      - version: v2
+        status: addressed
+        note: "R1-methods verdict addressed: telecom exclusion explained in v2. Editor confirmed."
+        verified_by:
+          - reviewer-methods
+      - version: v3
+        status: addressed
+        note: "No new verdicts. Status confirmed: addressed."
+        verified_by:
+          - reviewer-methods
+      - version: v4
+        status: addressed
+        note: "No new verdicts. Status confirmed: addressed."
+        verified_by:
+          - reviewer-methods
+
+  - id: ISS-020
+    summary: "§7 states 'we plan to report κ ≥ 0.7,' presupposing the outcome of a not-yet-run study"
+    detailed_text: |
+      Section 7 uses the phrasing "we plan to report κ ≥ 0.7" as a description of the
+      planned multi-judge protocol. Stating a target agreement score as a planned report
+      value presupposes the outcome of an unexecuted study. The correct framing would be
+      "we target κ ≥ 0.7" to make clear this is a methodological threshold, not an
+      anticipated result.
+    line_refs:
+      - section: "7"
+        line: null
+    severity: minor
+    category: writing
+    raised_by:
+      - reviewer-domain
+    raised_in_version: v1
+    status: addressed
+    history:
+      - version: v1
+        status: open
+        note: "Raised by R2-domain: §7 says 'plan to report κ ≥ 0.7'; should say 'target' not 'report' since the study is not yet run."
+      - version: v2
+        status: addressed
+        note: "R1 and R2 both verdict addressed: presupposition language removed and actual κ reported. Editor confirmed unanimous verdict."
+        verified_by:
+          - reviewer-methods
+          - reviewer-domain
+      - version: v3
+        status: addressed
+        note: "No new verdicts. Status confirmed: addressed."
+        verified_by:
+          - reviewer-methods
+          - reviewer-domain
+      - version: v4
+        status: addressed
+        note: "No new verdicts. Status confirmed: addressed."
+        verified_by:
+          - reviewer-methods
+          - reviewer-domain
+
+  - id: ISS-021
+    summary: "Figure 1 heatmap shows 100% detection rates without visible FPR overlay, misleading readers who don't cross-reference Table 6"
+    detailed_text: |
+      Figure 1 displays a heatmap in which five systems show deep red (100%) on
+      SWE-bench. Without an FPR overlay or annotation, readers will interpret these
+      as high-quality detections. Table 6 shows that at least some of these 100%
+      detection rates correspond to 100% FPR (i.e., all positives). The figure as
+      presented is visually misleading without the caveat.
+    line_refs:
+      - section: "Figure 1"
+        line: null
+    severity: minor
+    category: clarity
+    raised_by:
+      - reviewer-generalist
+    raised_in_version: v1
+    status: partial
+    history:
+      - version: v1
+        status: open
+        note: "Raised by R3-generalist: Figure 1 heatmap shows deep red 100% DR on SWE-bench without FPR overlay; some 100% DR cells correspond to 100% FPR; figure is misleading without annotation."
+      - version: v2
+        status: open
+        note: "R1 verdict not_addressed (no FPR overlay on heatmap). R3 verdict not_addressed. Consolidated: not_addressed — FPR overlay still absent from Figure 1."
+        verified_by: []
+      - version: v3
+        status: open
+        note: "R1 verdict not_addressed (no FPR overlay; caption improved but figure unchanged). R3 verdict not_addressed. Consolidated: not_addressed — figure itself unchanged; caption improvement does not resolve the visual misleading."
+        verified_by: []
+      - version: v4
+        status: partial
+        note: "R1 verdict not_addressed, R2 verdict partial, R3 verdict addressed. Editor resolves as partial: FPR values now appear in cells per R2, but R1's concern about a figure-level FPR overlay persists. Consolidated: partial."
+        verified_by: []
+
+  - id: ISS-022
+    summary: "CA confidence intervals absent from Table 8 despite small sample (n=50, 24 categories)"
+    detailed_text: |
+      Table 8 reports CA point estimates with no confidence intervals. With n=50 and
+      24 categories, the confidence intervals around these estimates would be very wide,
+      materially changing the interpretation of the results. The omission of CIs
+      overstates the precision of the CA metric.
+    line_refs:
+      - section: "Table 8"
+        line: null
+    severity: minor
+    category: statistics
+    raised_by:
+      - reviewer-methods
+      - reviewer-generalist
+    raised_in_version: v1
+    status: addressed
+    history:
+      - version: v1
+        status: open
+        note: "Raised by R1-methods and R3-generalist: Table 8 CA point estimates have no CIs; n=50 with 24 categories yields very wide intervals that are omitted."
+      - version: v2
+        status: addressed
+        note: "R1 and R3 both verdict addressed: bootstrap CIs added with 10,000 resamples. Editor confirmed unanimous verdict."
+        verified_by:
+          - reviewer-methods
+          - reviewer-generalist
+      - version: v3
+        status: addressed
+        note: "R1 verdict addressed (unchanged from v2). No new verdicts. Status confirmed: addressed."
+        verified_by:
+          - reviewer-methods
+      - version: v4
+        status: addressed
+        note: "No new verdicts. Status confirmed: addressed."
+        verified_by:
+          - reviewer-methods
+
+  - id: ISS-023
+    summary: "Contribution item 4 claims an unexecuted protocol as a delivered contribution"
+    detailed_text: |
+      The contributions list in §1 includes a ground truth item that describes a
+      planned multi-judge consensus protocol as a delivered contribution. Describing
+      a plan that has not yet been executed is not a research contribution. This
+      misrepresents the paper's current state to readers and reviewers.
+    line_refs:
+      - section: "1"
+        line: null
+    severity: minor
+    category: claims
+    raised_by:
+      - reviewer-methods
+    raised_in_version: v1
+    status: partial
+    history:
+      - version: v1
+        status: open
+        note: "Raised by R1-methods: contribution item 4 in §1 describes the planned ground truth protocol as a delivered contribution; a plan is not a contribution."
+      - version: v2
+        status: partial
+        note: "R1 verdict partial (language more honest but still somewhat ambiguous). R3 verdict addressed. Worst-case consolidation: partial — framing improved per R1 but residual ambiguity remains."
+        verified_by: []
+      - version: v3
+        status: partial
+        note: "R1 verdict partial (contribution claim now accurate within stated scope). No verdict from R2 or R3. Consolidated from R1 only: partial — scope accuracy improved but issue not fully closed."
+        verified_by: []
+      - version: v4
+        status: partial
+        note: "No verdict change from any reviewer. Status remains partial. No new verdicts received in v4."
+        verified_by: []
+
+  - id: ISS-024
+    summary: "Internal inconsistency: §9.3 and Conclusion report CA=0.489, but Table 8 shows CA=0.545; Conclusion's 'below 0.5' is factually false"
+    detailed_text: |
+      Section 9.3 and the Conclusion both cite CA=0.489 as the headline classification
+      accuracy figure. Table 8 reports CA=0.545 for the same metric. The Conclusion
+      states performance is "below 0.5," which is contradicted by Table 8's value of
+      0.545. This is a self-inconsistency introduced in v2 and must be resolved by
+      correcting either §9.3 and the Conclusion or Table 8, with an explanation of the
+      discrepancy. As written, the paper makes a factually false claim in the Conclusion.
+    line_refs:
+      - section: "9.3"
+        line: null
+      - section: "Conclusion"
+        line: null
+      - section: "Table 8"
+        line: null
+    severity: moderate
+    category: claims
+    raised_by:
+      - reviewer-methods
+      - reviewer-domain
+      - reviewer-generalist
+    raised_in_version: v2
+    status: addressed
+    history:
+      - version: v2
+        status: open
+        note: "Raised by R1-methods, R2-domain (independently), and R3-generalist: §9.3 and Conclusion report CA=0.489 while Table 8 shows CA=0.545; Conclusion claim of 'below 0.5' is factually contradicted by Table 8."
+      - version: v3
+        status: addressed
+        note: "R1 verdict addressed (CA=0.545 consistent throughout). R2 verdict addressed. R3 verdict addressed. Editor verdict addressed. All reviewers agree unanimously: addressed."
+        verified_by:
+          - reviewer-methods
+          - reviewer-domain
+          - reviewer-generalist
+      - version: v4
+        status: addressed
+        note: "No new verdicts. Status confirmed: addressed."
+        verified_by:
+          - reviewer-methods
+          - reviewer-domain
+          - reviewer-generalist
+
+  - id: ISS-025
+    summary: "GPT-5 API cost reported as $0.00 via subscription — misleads readers about real deployment cost"
+    detailed_text: |
+      The paper reports GPT-5 API cost as $0.00 on the grounds that it was accessed
+      via a subscription plan. This obscures the actual deployment cost for researchers
+      and practitioners who would incur standard API charges. Reporting $0.00 as a cost
+      figure is misleading and does not represent the true economic footprint of using
+      GPT-5 in this context.
+    line_refs:
+      - section: "Table 4"
+        line: null
+    severity: serious
+    category: ethics
+    raised_by:
+      - reviewer-methods
+    raised_in_version: v2
+    status: partial
+    history:
+      - version: v2
+        status: open
+        note: "Raised by R1-methods (serious): GPT-5 cost reported as $0.00 via subscription; obscures real API deployment cost for the research community."
+      - version: v3
+        status: partial
+        note: "R1 verdict partial (list price ~$0.23 disclosed in text; table still shows $0.00). R2 verdict partial. R3 verdict partial. All three reviewers agree: partial. Text disclosure added but table cell not corrected."
+        verified_by: []
+      - version: v4
+        status: partial
+        note: "No verdict change from any reviewer. Status remains partial. No new verdicts received in v4."
+        verified_by: []
+
+  - id: ISS-026
+    summary: "GPT-5 accessed via Codex CLI with 18,718 tokens/trajectory vs 1,799 for other models — uncontrolled comparison variable"
+    detailed_text: |
+      GPT-5 was evaluated using the Codex CLI interface, which results in 18,718 tokens
+      per trajectory on average, compared to 1,799 tokens per trajectory for other
+      evaluated models. This order-of-magnitude difference in context length makes
+      GPT-5's results incomparable to other systems in the evaluation. The Codex CLI
+      access method is a confounding variable that was not controlled for or adequately
+      disclosed in the methods.
+    line_refs:
+      - section: "8"
+        line: null
+      - section: "Table 4"
+        line: null
+    severity: serious
+    category: methods
+    raised_by:
+      - reviewer-domain
+    raised_in_version: v2
+    status: partial
+    history:
+      - version: v2
+        status: open
+        note: "Raised by R2-domain (serious): GPT-5 accessed via Codex CLI yielding 18,718 tokens/traj vs 1,799 for other models; uncontrolled access method confounds GPT-5 comparison."
+      - version: v3
+        status: open
+        note: "R1 verdict partial (disclosure improved but token count INCREASED from 18,718 to 28,660; confound is worse). R2 verdict not_addressed (token count increase unexplained). R3 verdict partial. Worst-case consolidation: not_addressed — recorded as open. Token count increase in v3 represents a regression on this issue (see also ISS-034)."
+        verified_by: []
+      - version: v4
+        status: partial
+        note: "R1 verdict partial, R2 verdict partial. Per-domain token breakdown now in main text. Consolidated: partial."
+        verified_by: []
+
+  - id: ISS-027
+    summary: "κ=0.320 presented as protocol validation but refutes the paper's own 0.7 target; prevalence paradox invocation does not rehabilitate design"
+    detailed_text: |
+      The multi-judge consensus protocol achieved κ=0.320, which is below the 0.7
+      threshold the paper itself set as the validation target. The paper invokes the
+      prevalence paradox to explain the low κ, but the prevalence paradox does not
+      rescue the design: κ=0.320 means the judges disagree at a rate that undermines
+      the taxonomy's claimed discriminant validity. Presenting this result as
+      "validation" of the protocol is not warranted by the statistic.
+    line_refs:
+      - section: "7"
+        line: null
+      - section: "9.3"
+        line: null
+    severity: serious
+    category: methods
+    raised_by:
+      - reviewer-domain
+    raised_in_version: v2
+    status: partial
+    history:
+      - version: v2
+        status: open
+        note: "Raised by R2-domain (serious): κ=0.320 presented as validation but is below the paper's own 0.7 target; prevalence paradox cited but does not remedy the design failure."
+      - version: v3
+        status: partial
+        note: "R1 verdict partial (PABAK=0.920 reported with self-critique 'does not rescue protocol'). R2 verdict partial. R3 verdict partial. All three reviewers agree: partial. PABAK added but κ failure unresolved; R1 notes the paper's own self-critique acknowledges the limitation."
+        verified_by: []
+      - version: v4
+        status: partial
+        note: "No verdict change from any reviewer. Status remains partial. No new verdicts received in v4."
+        verified_by: []
+
+  - id: ISS-028
+    summary: "Toolathlon data correction (79.2% DR → 0.0% DR) disclosed only in a figure caption — inadequate for a result-inverting error"
+    detailed_text: |
+      A correction that inverts a headline result — from 79.2% detection rate to 0.0% —
+      was disclosed only in a figure caption in v2. An error of this magnitude, which
+      fundamentally changes the interpretation of Toolathlon performance, requires a
+      prominent correction notice, an explanation of the root cause, and assessment of
+      whether other results may be similarly affected. Burying a result-inverting
+      correction in a caption without further disclosure does not meet standards for
+      scientific transparency.
+    line_refs:
+      - section: "Figure caption"
+        line: null
+    severity: serious
+    category: methods
+    raised_by:
+      - reviewer-generalist
+    raised_in_version: v2
+    status: addressed
+    history:
+      - version: v2
+        status: open
+        note: "Raised by R3-generalist (serious): 79.2%→0.0% DR correction for Toolathlon disclosed only in a figure caption; a result-inverting correction requires prominent disclosure and explanation."
+      - version: v3
+        status: partial
+        note: "R1 verdict partial (elevated to named paragraph in §6 but correction narrative contradicts v2 — see ISS-032). R2 verdict partial (correction self-undermining). R3 verdict partial (mechanistically inconsistent for naive heuristic). All three reviewers agree: partial. Correction disclosure is more prominent but the narrative is now internally contradictory (see ISS-032)."
+        verified_by: []
+      - version: v4
+        status: addressed
+        note: "R1 verdict addressed, R2 verdict addressed, R3 verdict addressed. Data correction note now provides a coherent two-bug per-version per-system account. All three reviewers agree unanimously: addressed."
+        verified_by:
+          - reviewer-methods
+          - reviewer-domain
+          - reviewer-generalist
+
+  - id: ISS-029
+    summary: "Table 6 Braintrust retail CI [57.6, 81.8] is mathematically impossible given point estimate of 91.7%"
+    detailed_text: |
+      Table 6 reports a Braintrust retail detection rate of 91.7% with a confidence
+      interval of [57.6, 81.8]. A confidence interval cannot have both bounds below
+      the point estimate; this is a mathematical impossibility. The CI appears to be
+      computed for a different value or from a different model run. This error calls
+      into question the reliability of other CIs in the table.
+    line_refs:
+      - section: "Table 6"
+        line: null
+    severity: serious
+    category: statistics
+    raised_by:
+      - reviewer-generalist
+    raised_in_version: v2
+    status: disputed
+    history:
+      - version: v2
+        status: open
+        note: "Raised by R3-generalist (serious): Table 6 Braintrust retail shows point estimate 91.7% with CI [57.6, 81.8]; both CI bounds are below the point estimate, which is mathematically impossible."
+      - version: v3
+        status: disputed
+        note: "R3 (the raising reviewer) retracted this issue — the CI [57.6, 81.8] belongs to the FPR column, not the DR column; R3 had misread the table. R1 verdict addressed (Braintrust CI now valid). R2 implicitly agrees the CI issue is resolved given updated Braintrust numbers. Issue moved to disputed per editorial instruction: the underlying reading was a misread by R3, not an authorial error. No further action required."
+        verified_by:
+          - reviewer-methods
+      - version: v4
+        status: disputed
+        note: "No new verdicts. Status confirmed: disputed. R3 retraction from v3 stands."
+        verified_by:
+          - reviewer-methods
+
+  - id: ISS-030
+    summary: "§8 refers to '6 systems' but the paper evaluates 7 systems — stale artifact"
+    detailed_text: |
+      Section 8 states that 6 systems are evaluated, but the paper reports results for
+      7 systems. This is an internal inconsistency consistent with a stale artifact from
+      an earlier draft that was not updated when a new system was added to the evaluation.
+    line_refs:
+      - section: "8"
+        line: null
+    severity: minor
+    category: writing
+    raised_by:
+      - reviewer-methods
+    raised_in_version: v2
+    status: addressed
+    history:
+      - version: v2
+        status: open
+        note: "Raised by R1-methods (minor): §8 says 6 systems but paper evaluates 7; stale count from an earlier draft."
+      - version: v3
+        status: partial
+        note: "R1 verdict partial (fixed in §8 but §9.1 still says 'six systems'). R2 verdict addressed (only checked §8). R3 verdict addressed (only checked §8). Editor verdict partial, deferring to R1's specific evidence that §9.1 retains the stale count. Consolidated: partial per editor override."
+        verified_by: []
+      - version: v4
+        status: addressed
+        note: "R1 verdict addressed, R2 verdict addressed, R3 verdict addressed. 'Seven systems' now consistent throughout all sections. All three reviewers agree unanimously: addressed."
+        verified_by:
+          - reviewer-methods
+          - reviewer-domain
+          - reviewer-generalist
+
+  - id: ISS-031
+    summary: "Claude Sonnet 4 Toolathlon FPR=46.4% is a headline outlier result that receives no analysis"
+    detailed_text: |
+      Claude Sonnet 4 achieves an FPR of 46.4% on Toolathlon, which is the highest FPR
+      in the evaluation and a headline-level result. The paper does not analyze this
+      outlier or explain what drives it relative to other systems on the same domain.
+      Given that Claude Sonnet 4 is also the planned ground truth judge (see ISS-017),
+      an unexplained 46.4% FPR has implications for the reliability of the ground truth
+      labeling process that the paper does not address.
+    line_refs:
+      - section: "Table 6"
+        line: null
+    severity: serious
+    category: claims
+    raised_by:
+      - reviewer-methods
+    raised_in_version: v2
+    status: partial
+    history:
+      - version: v2
+        status: open
+        note: "Raised by R1-methods (serious): Claude Sonnet 4 FPR=46.4% on Toolathlon is the highest FPR in the evaluation and is not analyzed; result is also relevant to ISS-017 given Sonnet 4's dual role as judge."
+      - version: v3
+        status: partial
+        note: "R1 verdict partial (§10.1 discusses 46% FPR but analysis is speculative, no ablation). R2 verdict partial. R3 verdict partial. All three reviewers agree: partial. Discussion added but remains speculative without ablation."
+        verified_by: []
+      - version: v4
+        status: partial
+        note: "No verdict change from any reviewer. Status remains partial. No new verdicts received in v4."
+        verified_by: []
+
+  - id: ISS-032
+    summary: "Toolathlon correction narrative is internally contradictory across v1, v2, and v3"
+    detailed_text: |
+      In v2, the paper reported Toolathlon detection rate as corrected from 79.2% to 0.0%.
+      In v3, the paper claims the rate "remained at 79%" — providing a mutually exclusive
+      account of what changed between versions. No coherent explanation exists within the
+      paper for what happened v1→v2→v3: the two versions cannot both be correct. R3 adds
+      that the adapter bug explanation given in v3 is mechanistically inconsistent with
+      how a naive heuristic would behave. R1 and R2 independently corroborate the
+      contradiction. This is not a disclosure issue but an unresolved factual
+      self-contradiction about a headline result.
+    line_refs:
+      - section: "§6"
+        line: null
+      - section: "Figure caption"
+        line: null
+    severity: serious
+    category: methods
+    raised_by:
+      - reviewer-methods
+      - reviewer-domain
+      - reviewer-generalist
+    raised_in_version: v3
+    status: addressed
+    history:
+      - version: v3
+        status: open
+        note: "Raised by R1-methods, R2-domain, and R3-generalist: v2 reported 79.2%→0.0% correction; v3 claims rate 'remained at 79%'; the two accounts are mutually exclusive. R3 additionally notes the adapter bug explanation is mechanistically inconsistent with a naive heuristic. Cross-validated by all three reviewers."
+      - version: v4
+        status: addressed
+        note: "R1 verdict addressed, R2 verdict addressed, R3 verdict addressed. Two-bug correction narrative now coherent; the contradiction between v2 and v3 accounts is resolved. All three reviewers agree unanimously: addressed."
+        verified_by:
+          - reviewer-methods
+          - reviewer-domain
+          - reviewer-generalist
+
+  - id: ISS-033
+    summary: "Domain difficulty spectrum stated in two mutually exclusive orderings within v3"
+    detailed_text: |
+      Section 9.2 and Section 10.1 of v3 place Toolathlon at different positions in
+      the domain difficulty spectrum: §9.2 presents Toolathlon as the hardest domain,
+      while §10.1 orders it as the second-easiest. These two orderings are mutually
+      exclusive and appear in the same version of the paper without any reconciliation
+      or explanation. A paper that simultaneously claims a domain is both hardest and
+      second-easiest has an unresolved internal factual contradiction.
+    line_refs:
+      - section: "9.2"
+        line: null
+      - section: "10.1"
+        line: null
+    severity: serious
+    category: claims
+    raised_by:
+      - reviewer-methods
+      - reviewer-generalist
+    raised_in_version: v3
+    status: addressed
+    history:
+      - version: v3
+        status: open
+        note: "Raised by R1-methods and R3-generalist: §9.2 and §10.1 give mutually exclusive orderings of domain difficulty, with Toolathlon placed as hardest in one and second-easiest in the other. Cross-validated by R1 and R3."
+      - version: v4
+        status: addressed
+        note: "R1 verdict addressed, R2 verdict addressed, R3 verdict addressed. Single canonical domain difficulty ordering now used consistently throughout the paper. All three reviewers agree unanimously: addressed."
+        verified_by:
+          - reviewer-methods
+          - reviewer-domain
+          - reviewer-generalist
+
+  - id: ISS-034
+    summary: "GPT-5 token count increased from 18,718 to 28,660 per trajectory in v3 with no explanation"
+    detailed_text: |
+      The GPT-5 token count per trajectory increased from 18,718 (reported in v2) to
+      28,660 in v3. This increase is unexplained and implies a pipeline change between
+      versions that was not disclosed. If the pipeline changed, results from v2 and v3
+      may not be directly comparable, and the reproducibility of the evaluation is
+      further undermined. The increase also worsens the already-uncontrolled token count
+      disparity with other models (see ISS-026).
+    line_refs:
+      - section: "8"
+        line: null
+      - section: "Table 4"
+        line: null
+    severity: moderate
+    category: reproducibility
+    raised_by:
+      - reviewer-domain
+    raised_in_version: v3
+    status: partial
+    history:
+      - version: v3
+        status: open
+        note: "Raised by R2-domain: GPT-5 token count increased from 18,718 to 28,660 per trajectory between v2 and v3 with no disclosed pipeline change; implies undisclosed methodological modification. Related to ISS-026."
+      - version: v4
+        status: partial
+        note: "R1 verdict partial, R2 verdict partial. Per-domain token breakdown now explains the mean increase. Consolidated: partial."
+        verified_by: []
+
+  - id: ISS-035
+    summary: "McNemar test in abstract may be misapplied — tests disagreement patterns, not directional FPR differences"
+    detailed_text: |
+      The abstract cites a McNemar test to support a directional claim about FPR
+      differences between systems. McNemar's test evaluates the symmetry of disagreement
+      patterns between two classifiers; it does not directly test for directional
+      differences in false positive rates. Applying McNemar's test to support an FPR
+      comparison claim may be a misapplication of the statistic, and the abstract does
+      not provide sufficient information to determine whether the test is correctly used.
+    line_refs:
+      - section: "Abstract"
+        line: null
+    severity: moderate
+    category: statistics
+    raised_by:
+      - reviewer-generalist
+    raised_in_version: v3
+    status: addressed
+    history:
+      - version: v3
+        status: open
+        note: "Raised by R3-generalist: McNemar test in abstract cited to support directional FPR difference claim; McNemar tests disagreement symmetry, not directional FPR differences; potential misapplication of the statistic."
+      - version: v4
+        status: addressed
+        note: "R3 retracted the concern — McNemar is correctly applied in the paper's context. R1 verdict not_addressed on a residual concern, but that residual concern is tracked separately as ISS-039 (McNemar framing inconsistency). Editor resolves ISS-035 as addressed on the narrow application question: McNemar is not misapplied. ISS-039 captures the remaining framing inconsistency independently."
+        verified_by:
+          - reviewer-generalist
+
+  - id: ISS-036
+    summary: "Abstract claims 'validates taxonomy reproducibility' from binary κ=0.751, directly contradicted by category κ=0.229 in the same paper"
+    detailed_text: |
+      The abstract claims the paper "validates taxonomy reproducibility" citing binary
+      κ=0.751. However, the same paper reports category-level κ=0.229 — a value
+      indicating poor agreement — without reconciling the contradiction. Binary κ measures
+      only whether annotators agree a failure occurred (pass/fail), not whether they
+      agree on the failure category. Claiming the taxonomy is validated from binary
+      agreement while category agreement stands at 0.229 is an unsupported and internally
+      contradicted claim. All three reviewers raised this concern independently in v4.
+    line_refs:
+      - section: "Abstract"
+        line: null
+    severity: serious
+    category: claims
+    raised_by:
+      - reviewer-methods
+      - reviewer-domain
+      - reviewer-generalist
+    raised_in_version: v4
+    status: open
+    history:
+      - version: v4
+        status: open
+        note: "Raised by R1-methods, R2-domain, and R3-generalist: abstract claims taxonomy validated from binary κ=0.751 while category κ=0.229 in the same paper directly contradicts this; binary agreement does not validate category-level taxonomy reproducibility."
+
+  - id: ISS-037
+    summary: "IAA non-independence — Claude is both annotator and evaluated system; trajectories authored by same researcher; 50-trajectory sample likely synthetic"
+    detailed_text: |
+      The inter-annotator agreement study is structurally non-independent on three axes:
+      (1) Claude Sonnet 4 is one of the annotators in the IAA study and is also an
+      evaluated detection system, meaning it annotates data used to assess its own
+      performance; (2) the trajectories used in the IAA study were designed by the same
+      author who built the taxonomy and judge prompts; (3) the 50-trajectory IAA sample
+      is likely drawn from the same synthetic set used in the main evaluation, making it
+      a self-consistency check rather than an independent validation. Raised by R1-methods
+      in v4.
+    line_refs:
+      - section: "7"
+        line: null
+    severity: serious
+    category: methods
+    raised_by:
+      - reviewer-methods
+    raised_in_version: v4
+    status: open
+    history:
+      - version: v4
+        status: open
+        note: "Raised by R1-methods: Claude is both annotator and evaluated system (non-independence axis 1); trajectories authored by the same researcher who built taxonomy and prompts (non-independence axis 2); 50-trajectory IAA sample appears to be from the same synthetic set used in evaluation (non-independence axis 3). Together these make the IAA a self-consistency check, not an independent validation."
+
+  - id: ISS-038
+    summary: "Fleiss' κ=0.557 computed on conditioned subsample (144/150 unanimous-fail cases), excluding maximum-disagreement cases — selection bias inflates estimate without disclosure"
+    detailed_text: |
+      The paper reports Fleiss' κ=0.557, but this statistic is computed on the 144 out
+      of 150 trajectories where annotators unanimously agreed a failure occurred, excluding
+      the 6 cases of maximum disagreement. Removing the highest-disagreement cases from
+      the IAA computation systematically inflates the reported κ. This selection is not
+      disclosed in the methods section; readers who inspect only the reported κ=0.557 will
+      not know it was computed on a filtered subsample. The true κ computed on all 150
+      trajectories would be lower. Raised by R1-methods in v4.
+    line_refs:
+      - section: "7"
+        line: null
+    severity: serious
+    category: statistics
+    raised_by:
+      - reviewer-methods
+    raised_in_version: v4
+    status: open
+    history:
+      - version: v4
+        status: open
+        note: "Raised by R1-methods: Fleiss' κ=0.557 computed on 144/150 unanimous-fail cases; the 6 cases of maximum disagreement are excluded from the calculation without disclosure. Selection bias inflates the reported estimate; full-sample κ would be lower."
+
+  - id: ISS-039
+    summary: "McNemar framing inconsistency — §8 describes CLI comparison, abstract/§9.4 describe model comparison"
+    detailed_text: |
+      Section 8 frames the McNemar test as comparing CLI interfaces (Codex CLI vs
+      standard API), while the abstract and §9.4 present the same McNemar test as
+      comparing models (GPT-5 vs other models). These are different claims about what
+      the test is testing. The internal contradiction means readers cannot determine
+      which comparison the McNemar test actually supports, and the test result cannot
+      simultaneously validate both framings. Raised by R2-domain in v4.
+    line_refs:
+      - section: "Abstract"
+        line: null
+      - section: "8"
+        line: null
+      - section: "9.4"
+        line: null
+    severity: moderate
+    category: claims
+    raised_by:
+      - reviewer-domain
+    raised_in_version: v4
+    status: open
+    history:
+      - version: v4
+        status: open
+        note: "Raised by R2-domain: §8 frames McNemar as comparing CLI interfaces while abstract/§9.4 frame it as comparing models; the two framings are mutually inconsistent. This issue captures the residual framing concern from ISS-035 (which was resolved on the narrow application question)."
+
+  - id: ISS-040
+    summary: "IAA sample includes 15 pass trajectories but the synthetic evaluation set has 0 pass trajectories — sample composition undisclosed"
+    detailed_text: |
+      The inter-annotator agreement sample includes 15 pass (non-failure) trajectories,
+      but the synthetic evaluation set used in the main results contains 0 pass
+      trajectories — all 150 are failures. This means the IAA and main evaluation were
+      conducted on differently composed samples without disclosure of this difference.
+      The divergence in sample composition affects the generalizability of the IAA
+      results to the main evaluation context and is not discussed in the paper. Raised
+      by R3-generalist in v4.
+    line_refs:
+      - section: "7"
+        line: null
+    severity: moderate
+    category: methods
+    raised_by:
+      - reviewer-generalist
+    raised_in_version: v4
+    status: open
+    history:
+      - version: v4
+        status: open
+        note: "Raised by R3-generalist: IAA sample contains 15 pass trajectories but the synthetic evaluation set is all-failure (0 pass); sample composition difference between IAA and main evaluation is undisclosed and undermines the relevance of the IAA to the main evaluation."
+
+  - id: ISS-041
+    summary: "Domain difficulty ordering uses DR alone, ignoring FPR; Toolathlon placed 2nd-easiest despite 46% FPR"
+    detailed_text: |
+      The paper's canonical domain difficulty ordering is determined by detection rate
+      (DR) alone. This ignores false positive rate (FPR) as a component of difficulty:
+      a domain where all systems achieve high DR but also high FPR is not easy — systems
+      are detecting indiscriminately. Toolathlon, which exhibits an FPR of 46% for Claude
+      Sonnet 4, is placed as the second-easiest domain in the ordering despite this
+      high false positive rate. A difficulty ordering that ignores FPR is incomplete and
+      may invert the true difficulty ranking for domains where precision matters. Raised
+      by R3-generalist in v4.
+    line_refs:
+      - section: "9.2"
+        line: null
+      - section: "10.1"
+        line: null
+    severity: moderate
+    category: claims
+    raised_by:
+      - reviewer-generalist
+    raised_in_version: v4
+    status: open
+    history:
+      - version: v4
+        status: open
+        note: "Raised by R3-generalist: domain difficulty ordering based on DR only, ignoring FPR; Toolathlon placed 2nd-easiest despite 46% FPR for Claude Sonnet 4; ordering may misrepresent true domain difficulty."

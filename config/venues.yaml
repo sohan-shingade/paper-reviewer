@@ -1,0 +1,92 @@
+# Venue presets.
+# The orchestrator loads one of these by name and uses it to:
+#   - decide which reviewer personas to dispatch
+#   - decide which checklists are mandatory
+#   - decide which consultants are mandatory
+#   - constrain the recommendation taxonomy
+#   - shape the editor's decision letter format
+#
+# Override any field with explicit CLI flags (e.g. --reviewers 3).
+
+venues:
+  generic:
+    description: >
+      Default. Three holistic reviewers, no mandatory consultants, no checklists.
+      Recommendation taxonomy is the NeurIPS-style six-bin scale.
+    reviewers:
+      - reviewer-methods
+      - reviewer-domain
+      - reviewer-generalist
+    mandatory_consultants: []
+    checklists: []
+    recommendation_taxonomy:
+      - "Accept (oral)"
+      - "Accept (poster)"
+      - "Borderline accept"
+      - "Borderline reject"
+      - "Reject"
+      - "Strong reject"
+    rebuttal_supported: true
+    letter_format: standard
+
+  neurips:
+    description: >
+      NeurIPS / ICML / ICLR style. Three reviewers, reproducibility checklist,
+      rebuttal supported. Area chair (handling editor) writes meta-review.
+    reviewers:
+      - reviewer-methods
+      - reviewer-domain
+      - reviewer-generalist
+    mandatory_consultants: []
+    checklists:
+      - neurips_reproducibility
+    recommendation_taxonomy:
+      - "Accept (oral)"
+      - "Accept (poster)"
+      - "Borderline accept"
+      - "Borderline reject"
+      - "Reject"
+      - "Strong reject"
+    rebuttal_supported: true
+    letter_format: neurips_meta_review
+
+  nature:
+    description: >
+      Nature style. Two reviewers (drop the generalist; subject expertise carries
+      more weight here). Statistical consultant is mandatory on any paper with
+      quantitative claims. Editor makes the final call.
+    reviewers:
+      - reviewer-methods
+      - reviewer-domain
+    mandatory_consultants:
+      - statistics-consultant
+    checklists: []
+    recommendation_taxonomy:
+      - "Accept"
+      - "Revise (minor)"
+      - "Revise (major)"
+      - "Reject"
+    rebuttal_supported: true
+    letter_format: nature_letter
+
+  jama:
+    description: >
+      JAMA / NEJM / BMJ style. Two reviewers, mandatory statistical consultant,
+      study-type checklist mandatory. Letters are highly structured.
+    reviewers:
+      - reviewer-methods
+      - reviewer-domain
+    mandatory_consultants:
+      - statistics-consultant
+    checklists:
+      - consort  # for RCTs
+      - prisma   # for systematic reviews
+    recommendation_taxonomy:
+      - "Accept"
+      - "Minor revision"
+      - "Major revision"
+      - "Reject"
+    rebuttal_supported: true
+    letter_format: jama_structured
+
+default: generic

@@ -1,0 +1,31 @@
+# Difficulty levels for paper review.
+# The full prompt text lives in prompts/difficulty_modifiers.md;
+# this file is just the discovery list and metadata.
+
+levels:
+  - name: gentle
+    description: >
+      Generous and constructive. Lead with strengths. Frame weaknesses as
+      revision opportunities. Default lean: accept-with-revisions on borderline.
+    default_lean: accept
+
+  - name: standard
+    description: >
+      Fair top-tier reviewer. Rigorous and balanced. Acceptance is earned;
+      rejection is justified. Default lean: weighted by evidence.
+    default_lean: neutral
+
+  - name: harsh
+    description: >
+      Demanding senior reviewer at a top venue. High bar, terse. Default lean
+      toward major revision or rejection. Acceptance reserved for excellent
+      work on every axis.
+    default_lean: revise
+
+  - name: brutal
+    description: >
+      Reviewer 2 from hell. Unsparing, biting, but always evidence-tied. No
+      personal attacks. Default lean toward reject.
+    default_lean: reject
+
+default: standard
